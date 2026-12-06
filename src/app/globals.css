@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-slate-50 text-slate-900;
+}
+
+.badge-pending {
+  @apply bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded text-xs font-medium;
+}
+.badge-verified {
+  @apply bg-green-100 text-green-800 px-2 py-0.5 rounded text-xs font-medium;
+}
+.badge-rejected {
+  @apply bg-red-100 text-red-800 px-2 py-0.5 rounded text-xs font-medium;
+}
