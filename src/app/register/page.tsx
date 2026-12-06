@@ -31,7 +31,9 @@ export default function RegisterPage() {
       return
     }
 
-    const email = `${phone.replace(/[^0-9]/g, '')}@example.com`
+    // Supabase Auth requires an email; we generate an opaque internal identifier
+    // derived from the phone number. Users never see or enter an email address.
+    const email = `user-${phone.replace(/[^0-9]/g, '')}@auru.internal`
     const password = nid || birthCert
 
     if (!supabase) throw new Error('Supabase not initialized')

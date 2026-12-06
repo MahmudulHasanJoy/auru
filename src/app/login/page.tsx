@@ -16,7 +16,9 @@ export default function LoginPage() {
     setLoading(true)
     setError('')
 
-    const email = `${identifier.replace(/[^0-9]/g, '')}@example.com`
+    // Supabase Auth requires an email; we generate an opaque internal identifier
+    // derived from the phone number. Users never see or enter an email address.
+    const email = `user-${identifier.replace(/[^0-9]/g, '')}@auru.internal`
 
     if (!supabase) throw new Error('Supabase not initialized')
     const { error: signInError } = await supabase.auth.signInWithPassword({
