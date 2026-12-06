@@ -48,9 +48,11 @@ export default function Navbar() {
             <Link href="/" className="text-bd-mute hover:text-bd-green font-medium">
               Home
             </Link>{' '}
-            <Link href="/dashboard" className="text-bd-mute hover:text-bd-green font-medium">
-              Dashboard
-            </Link>
+            {session && (
+              <Link href="/dashboard" className="text-bd-mute hover:text-bd-green font-medium">
+                Dashboard
+              </Link>
+            )}
           </div>
 
           <div className="flex items-center gap-4">

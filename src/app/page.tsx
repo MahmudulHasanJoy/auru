@@ -1,6 +1,61 @@
+'use client'
+import { useEffect, useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { supabase } from '@/lib/supabase'
 import Link from 'next/link'
 
 export default function HomePage() {
+  const router = useRouter()
+  const [session, setSession] = useState<any>(null)
+  const [checking, setChecking] = useState(true)
+
+  useEffect(() => {
+    let mounted = true
+
+    async function checkSession() {
+      if (!supabase) {
+        setChecking(false)
+        return
+      }
+      const { data: { session } } = await supabase.auth.getSession()
+      if (mounted) {
+        setSession(session)
+        setChecking(false)
+      }
+    }
+
+    checkSession()
+
+    if (!supabase) {
+      setChecking(false)
+      return
+    }
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, s) => {
+      setSession(s)
+      if (s) {
+        router.push('/dashboard')
+      }
+    })
+
+    return () => {
+      mounted = false
+      subscription.unsubscribe()
+    }
+  }, [router])
+
+  if (checking) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-white">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-bd-green"></div>
+      </div>
+    )
+  }
+
+  if (session) {
+    return null
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-white text-bd-ink">
       {/* Hero Section */}
@@ -18,8 +73,8 @@ export default function HomePage() {
             attestation and receive encrypted digital badges — all in one secure platform.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/dashboard" className="btn-secondary w-full sm:w-auto">
-              Access Dashboard
+            <Link href="/login" className="btn-secondary w-full sm:w-auto">
+              Sign In
             </Link>
             <Link href="/register" className="btn-primary w-full sm:w-auto">
               Create Account
