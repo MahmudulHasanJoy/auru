@@ -8,38 +8,35 @@
   }
 
   body {
-    @apply bg-linear-black text-linear-text-primary;
-    font-family: 'Inter Variable', Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    font-feature-settings: 'cv01', 'ss03';
-    font-weight: 510;
+    @apply bg-bd-surfaceAlt text-bd-ink;
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Inter Variable', Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    font-feature-settings: 'cv01', 'ss03';
-    color: #f7f8f8;
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    color: #1a1a1a;
+    font-weight: 600;
   }
 
   h1 {
-    @apply text-3xl md:text-4xl font-510 tracking-tighter;
-    letter-spacing: -1.056px;
+    @apply text-3xl md:text-4xl font-bold tracking-tight;
+    letter-spacing: -0.02em;
   }
 
   h2 {
-    @apply text-2xl md:text-3xl font-510 tracking-tight;
-    letter-spacing: -0.704px;
+    @apply text-2xl md:text-3xl font-semibold tracking-tight;
+    letter-spacing: -0.01em;
   }
 
   h3 {
-    @apply text-xl font-590 tracking-tight;
-    letter-spacing: -0.24px;
+    @apply text-xl font-semibold;
   }
 
   input, textarea, select, button {
-    font-family: 'Inter Variable', Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    font-feature-settings: 'cv01', 'ss03';
-    font-weight: 510;
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    font-weight: 500;
   }
 
   .font-mono {
@@ -48,65 +45,88 @@
 }
 
 @layer components {
-  /* Linear ghost button */
-  .btn-ghost {
-    @apply bg-white/5 border border-white/10 text-linear-text-secondary rounded-sm px-4 py-2 text-sm font-510 hover:bg-white/10 hover:text-linear-text-primary transition-colors duration-150;
-  }
-
-  /* Linear primary brand button */
+  /* Bangladeshi government app - Primary green button */
   .btn-primary {
-    @apply bg-linear-brand-indigo text-white rounded-sm px-4 py-2 text-sm font-510 hover:bg-linear-brand-violet transition-colors duration-150;
+    @apply bg-bd-green text-white rounded-sm px-5 py-3 text-sm font-medium shadow-sm hover:bg-bd-greenDark transition-all duration-150 active:scale-[0.98];
   }
 
-  /* Linear subtle button */
-  .btn-subtle {
-    @apply bg-white/5 border border-transparent text-linear-text-secondary rounded-sm px-3 py-1 text-sm font-510 hover:bg-white/10 hover:text-linear-text-primary transition-colors duration-150;
+  /* Secondary - subtle outline button */
+  .btn-secondary {
+    @apply bg-white border border-bd-border text-bd-ink rounded-sm px-5 py-3 text-sm font-medium hover:bg-bd-greenLighter hover:border-bd-green transition-all duration-150;
   }
 
-  /* Linear input */
-  .input-linear {
-    @apply bg-white/5 border border-white/10 rounded-sm px-3 py-2 text-linear-text-secondary placeholder-linear-text-tertiary focus:border-linear-brand-violet focus:outline-none transition-colors duration-150;
+  /* Ghost button */
+  .btn-ghost {
+    @apply bg-transparent border border-transparent text-bd-mute rounded-sm px-5 py-3 text-sm font-medium hover:text-bd-red hover:border-bd-red/20 hover:bg-bd-redLighter transition-all duration-150;
   }
 
-  /* Linear card */
-  .card-linear {
-    @apply bg-white/5 border border-white/10 rounded-md p-5 transition-colors duration-150 hover:bg-white/10;
+  /* Danger button */
+  .btn-danger {
+    @apply bg-bd-red text-white rounded-sm px-5 py-3 text-sm font-medium shadow-sm hover:bg-bd-redDark transition-all duration-150 active:scale-[0.98];
   }
 
-  /* Linear badge */
-  .badge-linear {
-    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-510 border border-white/10;
+  /* Official app input */
+  .input-official {
+    @apply bg-white border border-bd-border rounded-sm px-4 py-3 text-bd-ink placeholder-bd-mute focus:border-bd-green focus:ring-2 focus:ring-bd-green/20 focus:outline-none transition-all duration-150;
+  }
+
+  /* Official card */
+  .card-official {
+    @apply bg-white border border-bd-border rounded-lg p-6 shadow-sm hover:shadow-md transition-all duration-200;
+  }
+
+  /* Badge styles */
+  .badge-official {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium border;
   }
 
   .badge-pending {
-    @apply badge-linear bg-white/10 text-linear-text-tertiary border-white/10;
+    @apply badge-official bg-bd-redLighter border-bd-red/20 text-bd-redDark;
   }
 
   .badge-verified {
-    @apply badge-linear bg-linear-success-emerald text-white border-transparent;
+    @apply badge-official bg-bd-greenLighter border-bd-green/20 text-bd-greenDark;
   }
 
   .badge-rejected {
-    @apply badge-linear bg-red-500/20 text-red-400 border-red-500/40;
+    @apply badge-official bg-bd-redLighter border-bd-red/20 text-bd-redDark;
   }
 
   .badge-face-verified {
-    @apply badge-linear bg-linear-brand-indigo/20 text-linear-brand-violet border-linear-brand-indigo/40;
+    @apply badge-official bg-bd-greenLighter border-bd-green/20 text-bd-greenDark;
   }
 
-  /* Linear table row */
-  .row-linear {
-    @apply bg-white/5 border-b border-white/10 hover:bg-white/10 transition-colors duration-150;
+  /* Table row */
+  .row-official {
+    @apply bg-white border-b border-bd-border hover:bg-bd-greenLighter/30 transition-colors duration-150;
+  }
+
+  /* Section header */
+  .section-header {
+    @apply flex flex-col gap-2 mb-8;
+  }
+
+  .section-title {
+    @apply text-2xl font-bold text-bd-ink tracking-tight;
+  }
+
+  .section-subtitle {
+    @apply text-bd-mute text-sm;
+  }
+
+  /* Official seal/badge icon */
+  .seal-icon {
+    @apply w-12 h-12 rounded-lg bg-bd-greenLight flex items-center justify-center text-bd-green font-bold text-lg shadow-sm border border-bd-green/20;
+  }
+
+  /* Red accent seal */
+  .seal-icon-red {
+    @apply w-12 h-12 rounded-lg bg-bd-redLight flex items-center justify-center text-bd-red font-bold text-lg shadow-sm border border-bd-red/20;
   }
 }
 
 @layer utilities {
   .text-shadow-subtle {
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-  }
-
-  .border-gradient {
-    position: relative;
-    border-radius: inherit;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
   }
 }

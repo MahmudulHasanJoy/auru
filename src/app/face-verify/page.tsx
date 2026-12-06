@@ -23,7 +23,7 @@ function FaceVerifyContent() {
   }, [])
 
   const loadProfile = async () => {
-    if (!supabaseReady) {
+    if (!supabaseReady || !supabase) {
       setLoading(false)
       return
     }
@@ -73,6 +73,7 @@ function FaceVerifyContent() {
           <FaceVerification
             nidPhotoUrl={profile.nid_photo_url}
             onVerified={async (_matchScore, faceBinary) => {
+              if (!supabase) return
               const { error } = await supabase
                 .from('face_verification_sessions')
                 .update({

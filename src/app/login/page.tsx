@@ -18,6 +18,7 @@ export default function LoginPage() {
 
     const email = `${identifier.replace(/[^0-9]/g, '')}@auru.test`
 
+    if (!supabase) throw new Error('Supabase not initialized')
     const { error: signInError } = await supabase.auth.signInWithPassword({
       email,
       password,
@@ -46,60 +47,65 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-linear-black px-4">
-      <div className="bg-linear-panel p-8 rounded-lg shadow-dialog border border-white/8 w-full max-w-md">
-        <h2 className="text-xl font-590 mb-2 text-center tracking-tight">
-          Sign In
-        </h2>
-        <p className="text-linear-text-tertiary text-sm text-center mb-8">
-          Sign in with your NID or phone number. Face verification is required before accessing documents.
-        </p>
-
-        {error && (
-          <div className="mb-4 p-3 bg-red-500/10 border border-red-500/30 text-red-400 text-sm rounded-sm">
-            {error}
+    <div className="min-h-screen flex items-center justify-center bg-bd-surfaceAlt px-4">
+      <div className="w-full max-w-md">
+        <div className="text-center mb-8">
+          <div className="seal-icon mx-auto mb-4">
+            A
           </div>
-        )}
+          <h1 className="text-2xl font-bold text-bd-ink">Sign In</h1>
+          <p className="text-bd-mute text-sm mt-2">
+            Sign in with your NID or phone number
+          </p>
+        </div>
 
-        <form onSubmit={handleSubmit} className="space-y-5">
-          <div>
-            <label className="block text-sm font-510 mb-2 text-linear-text-secondary">
-              NID or Phone Number
-            </label>
-            <input
-              type="text"
-              autoComplete="tel"
-              required
-              value={identifier}
-              onChange={(e) => setIdentifier(e.target.value)}
-              placeholder="e.g. 199012345678901 or +8801XXXXXXXXX"
-              className="input-linear"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-510 mb-2 text-linear-text-secondary">
-              Password
-            </label>
-            <input
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="input-linear"
-            />
-          </div>
-          <button
-            type="submit"
-            disabled={loading}
-            className="btn-primary w-full disabled:opacity-50"
-          >
-            {loading ? 'Signing in...' : 'Sign in'}
-          </button>
-        </form>
+        <div className="card-official">
+          {error && (
+            <div className="mb-4 p-3 bg-bd-redLighter border border-bd-red/20 text-bd-redDark text-sm rounded-sm">
+              {error}
+            </div>
+          )}
 
-        <p className="mt-8 text-center text-sm text-linear-text-tertiary">
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <label className="block text-sm font-medium mb-2 text-bd-mute">
+                NID or Phone Number
+              </label>
+              <input
+                type="text"
+                autoComplete="tel"
+                required
+                value={identifier}
+                onChange={(e) => setIdentifier(e.target.value)}
+                placeholder="e.g. 199012345678901 or +8801XXXXXXXXX"
+                className="input-official"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-2 text-bd-mute">
+                Password
+              </label>
+              <input
+                type="password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="input-official"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={loading}
+              className="btn-primary w-full disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              {loading ? 'Signing in...' : 'Sign In'}
+            </button>
+          </form>
+        </div>
+
+        <p className="mt-6 text-center text-sm text-bd-mute">
           Don't have an account?{' '}
-          <Link href="/register" className="text-linear-brand-violet hover:text-linear-brand-hover hover:underline">
+          <Link href="/register" className="text-bd-green font-medium hover:text-bd-greenDark hover:underline">
             Create one
           </Link>
         </p>

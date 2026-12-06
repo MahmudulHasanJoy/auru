@@ -121,6 +121,8 @@ export default function FaceVerification({
     _faceDataUrl: string,
     _nidPhotoUrl: string
   ): Promise<number> => {
+    // WARNING: This is a SIMULATED face match for development/demo purposes only.
+    // In production, replace this with a real biometric API (AWS Rekognition, Azure Face API, etc.)
     await new Promise((r) => setTimeout(r, 1500))
     return 0.5 + Math.random() * 0.45
   }

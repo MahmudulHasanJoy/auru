@@ -15,14 +15,16 @@ export default function DocumentUpload({ onSuccess }: DocumentUploadProps) {
 
   const documentTypes = [
     { value: 'transcript', label: 'Academic Transcript' },
-    { value: 'id_card', label: 'Student ID Card' },
     { value: 'driving_license', label: 'Driving License' },
+    { value: 'family_card', label: 'Family Card' },
+    { value: 'result', label: 'Result / Marksheet' },
   ]
 
   const organizationMap: Record<string, string> = {
-    transcript: 'registrar',
-    id_card: 'university_admin',
-    driving_license: 'brta',
+    transcript: 'REG',
+    driving_license: 'BRTA',
+    family_card: 'DESC',
+    result: 'UNI',
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -42,6 +44,7 @@ export default function DocumentUpload({ onSuccess }: DocumentUploadProps) {
       const encryptedBinary = encryptBinary(binary)
       const verificationCode = generateVerificationCode()
 
+      if (!supabase) throw new Error('Supabase not initialized')
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) throw new Error('Not authenticated')
 
@@ -52,7 +55,10 @@ export default function DocumentUpload({ onSuccess }: DocumentUploadProps) {
           document_type: documentType,
           organization_category: orgCategory,
           status: 'pending',
-          binary_data: encryptedBinary,
+          document_photo_binary: encryptedBinary,
+          face_photo_binary: null,
+          face_verified: false,
+          face_match_score: null,
           verification_code: verificationCode,
         })
         .select('id')

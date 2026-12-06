@@ -21,6 +21,10 @@ export default function AdminQueue({ initialOrg = '' }: AdminQueueProps) {
 
   async function fetchRequests() {
     setLoading(true)
+    if (!supabase) {
+      setLoading(false)
+      return
+    }
     let query = supabase
       .from('document_requests')
       .select('*, profiles(full_name, email)')
@@ -39,6 +43,8 @@ export default function AdminQueue({ initialOrg = '' }: AdminQueueProps) {
     setLoading(false)
   }
 
+  const [apiError, setApiError] = useState<string | null>(null)
+
   async function handleAction(requestId: string, action: 'verify' | 'reject') {
     setLoading(true)
     const verificationCode = generateVerificationCode()
@@ -52,23 +58,24 @@ export default function AdminQueue({ initialOrg = '' }: AdminQueueProps) {
     if (action === 'verify') {
       // Decrypt incoming binary, embed verification code, re-encrypt
       const req = requests.find((r) => r.id === requestId)
-      if (req?.binary_data) {
-        const decrypted = decryptBinary(req.binary_data)
+      if (req?.document_photo_binary) {
+        const decrypted = decryptBinary(req.document_photo_binary)
         const withCode = embedVerificationCode(decrypted, verificationCode)
-        update.binary_data = encryptBinary(withCode)
+        update.document_photo_binary = encryptBinary(withCode)
         update.verification_code = verificationCode
       }
     }
 
-    const { error } = await supabase
+    const { error } = await supabase!
       .from('document_requests')
       .update(update)
       .eq('id', requestId)
 
     if (!error) {
       fetchRequests()
+      setApiError(null)
     } else {
-      alert(error.message)
+      setApiError(error.message)
       setLoading(false)
     }
   }

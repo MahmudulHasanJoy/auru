@@ -23,6 +23,7 @@ export default function FaceSetupPage() {
   const handleFaceVerified = async (matchScore: number, faceBinaryData: string) => {
     setLoading(true)
     try {
+      if (!supabase) throw new Error('Supabase not initialized')
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) throw new Error('Not authenticated')
 

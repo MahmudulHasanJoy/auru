@@ -21,8 +21,13 @@ export default function CrossDeviceLink({
 
   // Create a new cross-device session
   const createSession = async () => {
-    const token = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15)
+    const randomValues = new Uint8Array(16)
+    crypto.getRandomValues(randomValues)
+    const token = Array.from(randomValues)
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('')
 
+    if (!supabase) return
     const { error } = await supabase
       .from('face_verification_sessions')
       .insert({
@@ -44,6 +49,7 @@ export default function CrossDeviceLink({
 
   // Poll for mobile capture completion
   const startPolling = async (token: string) => {
+    if (!supabase) return
     setPolling(true)
     while (polling) {
       await new Promise((r) => setTimeout(r, 3000))

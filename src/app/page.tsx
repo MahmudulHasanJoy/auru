@@ -2,96 +2,115 @@ import Link from 'next/link'
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-linear-black text-linear-text-primary">
-      {/* Hero */ }
-      <section className="py-24 px-4">
-        <div className="max-w-7xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-510 mb-6 tracking-tighter">
-            Secure Document Verification
+    <div className="min-h-screen flex flex-col bg-white text-bd-ink">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden py-20 px-6 bg-bd-gradient">
+        <div className="relative z-10 max-w-7xl mx-auto text-center">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bd-redLighter border border-bd-red/20 text-bd-red font-medium text-xs mb-6">
+            <span className="w-2 h-2 rounded-full bg-bd-red"></span>
+            Government of Bangladesh — Official Platform
+          </div>
+          <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 tracking-tight leading-tight">
+            Secure Document<br />Verification Platform
           </h1>
-          <p className="text-linear-text-secondary text-lg md:text-xl mb-10 max-w-2xl mx-auto leading-relaxed">
-            Submit your documents for government verification. Photos are encoded to
-            binary, transmitted securely to the issuing authority, and returned with
-            an encrypted verification badge.
+          <p className="text-white/90 text-lg md:text-xl mb-10 max-w-2xl mx-auto leading-relaxed">
+            Verify your identity with NID and face verification. Submit documents for government
+            attestation and receive encrypted digital badges — all in one secure platform.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/dashboard"
-              className="btn-primary"
-            >
-              Start Verification
+            <Link href="/dashboard" className="btn-secondary w-full sm:w-auto">
+              Access Dashboard
             </Link>
-            <Link
-              href="/login"
-              className="btn-ghost"
-            >
-              Sign In
+            <Link href="/register" className="btn-primary w-full sm:w-auto">
+              Create Account
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Trust indicators */}
+      <section className="py-10 px-6 border-b border-bd-border bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-wrap justify-center gap-8 md:gap-16 items-center opacity-60 grayscale hover:grayscale-0 transition-all duration-300">
+            <span className="text-sm font-medium text-bd-mute">NID Verified</span>
+            <span className="text-sm font-medium text-bd-mute">Face Liveness</span>
+            <span className="text-sm font-medium text-bd-mute">Encrypted Storage</span>
+            <span className="text-sm font-medium text-bd-mute">Govt Attested</span>
+            <span className="text-sm font-medium text-bd-mute">256-bit SSL</span>
           </div>
         </div>
       </section>
 
       {/* How it works */}
-      <section className="py-24 px-4">
+      <section className="py-20 px-6 bg-bd-greenLighter">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-510 text-center mb-16 tracking-tight">
-            How it works
-          </h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="card-linear">
-              <div className="w-8 h-8 bg-linear-brand-indigo text-white rounded-sm flex items-center justify-center text-sm font-590 mb-5">
-                1
+          <div className="section-header text-center">
+            <h2 className="section-title">How AURU Works</h2>
+            <p className="section-subtitle">
+              Complete your document verification in four simple steps
+            </p>
+          </div>
+          <div className="grid md:grid-cols-4 gap-8">
+            {[
+              { num: '01', title: 'Register', desc: 'Sign up with NID + phone number' },
+              { num: '02', title: 'Verify Face', desc: 'Face verification with head-movement liveness' },
+              { num: '03', title: 'Submit Document', desc: 'Upload document photo for attestation' },
+              { num: '04', title: 'Get Badge', desc: 'Receive encrypted verification badge' },
+            ].map((step) => (
+              <div key={step.num} className="card-official text-center">
+                <div className="seal-icon mx-auto mb-4">
+                  {step.num}
+                </div>
+                <h3 className="font-bold text-bd-ink mb-2">{step.title}</h3>
+                <p className="text-bd-mute text-sm leading-relaxed">{step.desc}</p>
               </div>
-              <h3 className="font-590 mb-2">Upload document</h3>
-              <p className="text-linear-text-tertiary text-sm leading-relaxed">
-                Student uploads a photo of their document (transcript, ID, license).
-              </p>
-            </div>
-            <div className="card-linear">
-              <div className="w-8 h-8 bg-linear-brand-indigo text-white rounded-sm flex items-center justify-center text-sm font-590 mb-5">
-                2
-              </div>
-              <h3 className="font-590 mb-2">Binary encode</h3>
-              <p className="text-linear-text-tertiary text-sm leading-relaxed">
-                Photo is converted to binary code and XOR-encrypted before transmission
-                to the government authority.
-              </p>
-            </div>
-            <div className="card-linear">
-              <div className="w-8 h-8 bg-linear-brand-indigo text-white rounded-sm flex items-center justify-center text-sm font-590 mb-5">
-                3
-              </div>
-              <h3 className="font-590 mb-2">Verify &amp; badge</h3>
-              <p className="text-linear-text-tertiary text-sm leading-relaxed">
-                Sub-organization admin verifies and returns the photo with an encrypted
-                verification code.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Supported documents */}
-      <section className="py-24 px-4 border-t border-white/5">
+      <section className="py-20 px-6 bg-white">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-510 text-center mb-16 tracking-tight">
-            Supported documents
-          </h2>
+          <div className="section-header">
+            <h2 className="section-title">Supported Documents</h2>
+            <p className="section-subtitle">
+              Verify any government-issued document across Bangladesh
+            </p>
+          </div>
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              ['Academic Transcript', 'Registrar Office'],
-              ['Student ID Card', 'University Admin'],
-              ['Driving License', 'BRTA'],
-            ].map(([doc, org]) => (
-              <div
-                key={doc}
-                className="card-linear"
-              >
-                <h4 className="font-590 mb-1">{doc}</h4>
-                <p className="text-linear-text-tertiary text-sm">Verified by: {org}</p>
+              ['Academic Transcript', 'Registrar Office', '📄'],
+              ['Driving License', 'BRTA', '🪪'],
+              ['Family Card', 'DESCO / DPDC', '🏠'],
+              ['Result / Marksheet', 'Education Board', '📊'],
+              ['National ID', 'Election Commission', '🆔'],
+              ['Birth Certificate', 'Local Govt.', '📋'],
+            ].map(([doc, org, icon]) => (
+              <div key={doc} className="card-official">
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="text-2xl">{icon}</span>
+                  <h4 className="font-bold text-bd-ink">{doc}</h4>
+                </div>
+                <p className="text-bd-mute text-sm">Verified by: {org}</p>
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-20 px-6 bg-bd-green">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 tracking-tight">
+            Ready to verify your documents?
+          </h2>
+          <p className="text-bd-greenLight text-lg mb-8">
+            Join thousands of citizens using AURU for secure government document verification.
+          </p>
+          <Link href="/register" className="btn-secondary">
+            Create Your Account
+          </Link>
         </div>
       </section>
     </div>

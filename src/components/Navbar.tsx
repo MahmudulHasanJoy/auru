@@ -12,6 +12,7 @@ export default function Navbar() {
   const [session, setSession] = useState<Session | null>(null)
 
   useEffect(() => {
+    if (!supabase) return
     supabase.auth.getSession().then(({ data }: { data: { session: Session | null } }) => {
       setSession(data.session)
     })
@@ -24,6 +25,7 @@ export default function Navbar() {
   }, [])
 
   const handleLogout = async () => {
+    if (!supabase) return
     await supabase.auth.signOut()
     router.push('/')
     router.refresh()
@@ -32,21 +34,21 @@ export default function Navbar() {
   const isAuthPage = pathname === '/login' || pathname === '/register'
 
   return (
-    <nav className="border-b border-slate-200 bg-white">
+    <nav className="border-b border-bd-border bg-white sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
           <Link href="/" className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-blue-900 rounded flex items-center justify-center text-white font-bold text-sm">
+            <div className="seal-icon">
               A
             </div>
             <span className="font-bold text-xl tracking-tight">AURU</span>
           </Link>
 
           <div className="hidden md:flex items-center gap-6">
-            <Link href="/" className="text-slate-600 hover:text-blue-900 font-medium">
+            <Link href="/" className="text-bd-mute hover:text-bd-green font-medium">
               Home
             </Link>{' '}
-            <Link href="/dashboard" className="text-slate-600 hover:text-blue-900 font-medium">
+            <Link href="/dashboard" className="text-bd-mute hover:text-bd-green font-medium">
               Dashboard
             </Link>
           </div>
@@ -55,16 +57,16 @@ export default function Navbar() {
             {session ? (
               <button
                 onClick={handleLogout}
-                className="text-slate-600 hover:text-red-600 text-sm font-medium px-3 py-1.5 rounded hover:bg-slate-100"
+                className="btn-ghost text-sm px-4 py-2"
               >
                 Sign out
               </button>
             ) : !isAuthPage ? (
               <>
-                <Link href="/login" className="text-slate-600 hover:text-blue-900 text-sm font-medium">
+                <Link href="/login" className="text-bd-mute hover:text-bd-green font-medium">
                   Sign in
                 </Link>{' '}
-                <Link href="/register" className="text-blue-700 hover:text-blue-900 text-sm font-medium">
+                <Link href="/register" className="text-bd-green font-medium hover:text-bd-greenDark">
                   Register
                 </Link>
               </>

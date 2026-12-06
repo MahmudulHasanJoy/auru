@@ -17,6 +17,10 @@ export default function AdminPage() {
 
   async function loadData() {
     setLoading(true)
+    if (!supabase) {
+      setLoading(false)
+      return
+    }
     let query = supabase
       .from('document_requests')
       .select('*, profiles(full_name, email, nid_number, phone, face_verified)')
@@ -44,6 +48,8 @@ export default function AdminPage() {
     result: 'Result / Marksheet',
   }
 
+  const [apiError, setApiError] = useState<string | null>(null)
+
   async function handleAction(requestId: string, action: 'verify' | 'reject') {
     const update: any = {
       status: action === 'verify' ? 'verified' : 'rejected',
@@ -53,14 +59,15 @@ export default function AdminPage() {
       update.verified_at = new Date().toISOString()
     }
 
-    const { error } = await supabase
+    const { error } = await supabase!
       .from('document_requests')
       .update(update)
       .eq('id', requestId)
     if (!error) {
       loadData()
+      setApiError(null)
     } else {
-      alert(error.message)
+      setApiError(error.message)
     }
   }
 
@@ -70,8 +77,8 @@ export default function AdminPage() {
     <div className="max-w-7xl mx-auto px-4 py-8">
       <div className="flex justify-between items-end mb-6">
         <div>
-          <h1 className="text-2xl font-510 mb-2 tracking-tight">Admin Verification Queue</h1>
-          <p className="text-linear-text-secondary text-sm">
+          <h1 className="text-2xl font-bold text-bd-ink mb-2 tracking-tight">Admin Verification Queue</h1>
+          <p className="text-bd-mute text-sm">
             Review document verification requests from users across all sub-organizations.
           </p>
         </div>
@@ -86,7 +93,7 @@ export default function AdminPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="input-linear"
+              className="input-official"
             >
               <option value="pending">Pending</option>
               <option value="verified">Verified</option>
@@ -96,7 +103,7 @@ export default function AdminPage() {
             <select
               value={orgFilter}
               onChange={(e) => setOrgFilter(e.target.value)}
-              className="input-linear"
+              className="input-official"
             >
               <option value="all">All Organizations</option>
               <option value="registrar">Registrar Office</option>
@@ -108,65 +115,71 @@ export default function AdminPage() {
         </div>
       </div>
 
-      <div className="divide-y divide-white/5">
+      {apiError && (
+        <div className="mb-4 p-3 bg-bd-redLighter border border-bd-red/20 text-bd-redDark rounded-sm">
+          {apiError}
+        </div>
+      )}
+
+      <div className="divide-y divide-bd-border">
         {(requests || []).map((req) => {
           const profile = profiles.find((p) => p.id === req.user_id)
           return (
-            <div key={req.id} className="card-linear p-5">
+            <div key={req.id} className="card-official p-5">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
                 <div>
-                  <p className="font-510 text-linear-text-primary">
+                  <p className="font-medium text-bd-ink">
                     {req.profiles?.full_name || 'Unknown'}
                   </p>
-                  <p className="text-linear-text-tertiary text-sm">
+                  <p className="text-bd-mute text-sm">
                     NID: {profile?.nid_number || 'N/A'} | {req.document_type}
                   </p>
                 </div>
-                <span className={`px-2 py-0.5 rounded-sm text-xs font-510 ${
+                <span className={`px-2 py-0.5 rounded-sm text-xs font-medium ${
                   req.status === 'verified'
-                    ? 'bg-linear-success-emerald text-white'
+                    ? 'bg-bd-greenLighter border-bd-green/20 text-bd-greenDark'
                     : req.status === 'rejected'
-                    ? 'bg-red-500/20 text-red-400 border border-red-500/40'
-                    : 'bg-white/10 text-linear-text-tertiary border border-white/10'
+                    ? 'bg-bd-redLighter border-bd-red/20 text-bd-redDark'
+                    : 'bg-white border-bd-border text-bd-mute'
                 }`}>
                   {req.status}
                 </span>
               </div>
 
               <div className="grid md:grid-cols-4 gap-4 mb-4">
-                <div className="bg-linear-surface rounded-sm p-3 border border-white/8">
-                  <p className="text-[10px] font-510 text-linear-text-quaternary mb-1">
+                <div className="bg-bd-greenLighter rounded-sm p-3 border border-bd-green/20">
+                  <p className="text-[10px] font-medium text-bd-mute mb-1">
                     Authority
                   </p>
-                  <p className="text-sm font-590 text-linear-text-primary">
+                  <p className="text-sm font-semibold text-bd-ink">
                     {req.organization_category}
                   </p>
                 </div>
-                <div className="bg-linear-surface rounded-sm p-3 border border-white/8">
-                  <p className="text-[10px] font-510 text-linear-text-quaternary mb-1">
+                <div className="bg-bd-greenLighter rounded-sm p-3 border border-bd-green/20">
+                  <p className="text-[10px] font-medium text-bd-mute mb-1">
                     Face Verified
                   </p>
-                  <p className={`text-sm font-590 ${
-                    req.face_verified ? 'text-linear-brand-violet' : 'text-red-400'
+                  <p className={`text-sm font-semibold ${
+                    req.face_verified ? 'text-bd-greenDark' : 'text-bd-redDark'
                   }`}>
                     {req.face_verified ? 'Yes' : 'No'}
                   </p>
                 </div>
-                <div className="bg-linear-surface rounded-sm p-3 border border-white/8">
-                  <p className="text-[10px] font-510 text-linear-text-quaternary mb-1">
+                <div className="bg-bd-greenLighter rounded-sm p-3 border border-bd-green/20">
+                  <p className="text-[10px] font-medium text-bd-mute mb-1">
                     Match Score
                   </p>
-                  <p className="text-sm font-590 text-linear-text-primary">
+                  <p className="text-sm font-semibold text-bd-ink">
                     {req.face_match_score
                       ? (req.face_match_score * 100).toFixed(0) + '%'
                       : 'N/A'}
                   </p>
                 </div>
-                <div className="bg-linear-surface rounded-sm p-3 border border-white/8">
-                  <p className="text-[10px] font-510 text-linear-text-quaternary mb-1">
+                <div className="bg-bd-greenLighter rounded-sm p-3 border border-bd-green/20">
+                  <p className="text-[10px] font-medium text-bd-mute mb-1">
                     Code
                   </p>
-                  <p className="text-sm font-mono font-590 text-linear-text-primary">
+                  <p className="text-sm font-mono font-semibold text-bd-ink">
                     {req.verification_code || '—'}
                   </p>
                 </div>
@@ -176,13 +189,13 @@ export default function AdminPage() {
                 <div className="flex gap-3">
                   <button
                     onClick={() => handleAction(req.id, 'verify')}
-                    className="flex-1 btn-primary py-2 px-4 rounded-sm text-sm font-510"
+                    className="flex-1 btn-primary py-2 px-4 rounded-sm text-sm font-medium"
                   >
                     Verify Document
                   </button>
                   <button
                     onClick={() => handleAction(req.id, 'reject')}
-                    className="flex-1 bg-red-500/20 text-red-400 border border-red-500/40 hover:bg-red-500/30 py-2 px-4 rounded-sm text-sm font-510 transition-colors duration-150"
+                    className="flex-1 bg-bd-red text-white hover:bg-bd-redDark border border-transparent py-2 px-4 rounded-sm text-sm font-medium transition-colors duration-150"
                   >
                     Reject
                   </button>
@@ -192,7 +205,7 @@ export default function AdminPage() {
           )
         })}
         {(requests?.length || 0) === 0 && (
-          <div className="p-8 text-center text-linear-text-tertiary">
+          <div className="p-8 text-center text-bd-mute">
             No {statusFilter} requests for {orgFilter}.
           </div>
         )}

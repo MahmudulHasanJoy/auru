@@ -8,9 +8,16 @@
 
 /**
  * XOR encryption key for binary photo/face data.
- * Defaults to 'AURU-SECURE-2026' for development — override via AURU_XOR_KEY env var in production.
+ * MUST be set via AURU_XOR_KEY environment variable in production.
+ * No default — forces explicit configuration.
  */
-const XOR_KEY = process.env.AURU_XOR_KEY || 'AURU-SECURE-2026'
+const XOR_KEY = process.env.AURU_XOR_KEY!
+
+if (!XOR_KEY) {
+  throw new Error(
+    'AURU_XOR_KEY environment variable is required. Set a strong random key for production.'
+  )
+}
 
 /**
  * Convert a File to a binary string (0s and 1s).
@@ -64,12 +71,15 @@ export function decryptBinary(encrypted: string, key: string = XOR_KEY): string 
 }
 
 /**
- * Generate a short encrypted verification code (e.g. "01100101").
+ * Generate a cryptographically secure random verification code (e.g. "01100101").
+ * Uses crypto.getRandomValues() instead of Math.random() for security.
  */
 export function generateVerificationCode(length: number = 8): string {
   const bits: string[] = []
+  const randomValues = new Uint8Array(length)
+  crypto.getRandomValues(randomValues)
   for (let i = 0; i < length; i++) {
-    bits.push(Math.random() < 0.5 ? '0' : '1')
+    bits.push(randomValues[i] < 128 ? '0' : '1')
   }
   return bits.join('')
 }
