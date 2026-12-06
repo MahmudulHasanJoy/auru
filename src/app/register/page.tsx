@@ -31,7 +31,7 @@ export default function RegisterPage() {
       return
     }
 
-    const email = `${phone.replace(/[^0-9]/g, '')}@auru.test`
+    const email = `${phone.replace(/[^0-9]/g, '')}@example.com`
     const password = nid || birthCert
 
     if (!supabase) throw new Error('Supabase not initialized')

@@ -16,7 +16,7 @@ export default function LoginPage() {
     setLoading(true)
     setError('')
 
-    const email = `${identifier.replace(/[^0-9]/g, '')}@auru.test`
+    const email = `${identifier.replace(/[^0-9]/g, '')}@example.com`
 
     if (!supabase) throw new Error('Supabase not initialized')
     const { error: signInError } = await supabase.auth.signInWithPassword({
