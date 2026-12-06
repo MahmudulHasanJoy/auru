@@ -15,7 +15,7 @@ Any organization — education boards, transport authorities, utility companies,
 
 **Core flow:**
 
-1. **Register** with government ID number + phone number.
+1. **Register** with government ID number.
 2. **Set up face verification** — capture ID photo, then verify live face with head-movement prompts (left, right, up, down). This locks the account to the real person.
 3. **Request document verification** — select a document type and capture a photo via camera.
 4. **Cross-device capture** — laptop initiates a session; mobile camera captures the document photo.
@@ -26,7 +26,7 @@ Any organization — education boards, transport authorities, utility companies,
 
 | Component | Purpose |
 |-----------|---------|
-| Identity gate | Government ID + phone registration |
+| Identity gate | Government ID registration |
 | Biometric gate | Face verification with head-movement liveness |
 | Document intake | Camera capture → binary → XOR-encrypted → authority |
 | Admin workflow | Verify / reject requests with audit trail |
@@ -43,7 +43,7 @@ Anyone can run this locally in about 5 minutes.
 - **Node.js** 20.x or later ([download](https://nodejs.org/))
 - **npm** 10.x or later (comes with Node.js)
 - A **[Supabase](https://supabase.com)** account (free tier works)
-- A camera-enabled device (laptop webcam or mobile phone)
+- A camera-enabled device (laptop webcam)
 
 ### 1. Clone the repository
 
@@ -93,7 +93,7 @@ Open **http://localhost:3000**
 
 ### 6. Verify it works
 
-- Register with a government ID number + phone number
+- Register with a government ID number
 - Complete face setup (capture ID photo + head-movement verification)
 - Request a document verification
 - Log in as an admin to review and approve/reject
@@ -130,8 +130,8 @@ auru/
     │   ├── page.tsx              # Landing page
     │   ├── layout.tsx            # Root layout + Navbar
     │   ├── globals.css
-    │   ├── login/page.tsx        # ID + phone sign in
-    │   ├── register/page.tsx     # ID + phone registration
+    │   ├── login/page.tsx        # ID sign in
+    │   ├── register/page.tsx     # ID registration
     │   ├── face-setup/page.tsx   # ID photo capture + face verification setup
     │   ├── face-verify/page.tsx  # Standalone face verification (cross-device)
     │   ├── documents/page.tsx    # Document type selection
@@ -177,7 +177,7 @@ Copy `.env.example` to `.env.local` and fill in your own values. `.env.local` is
 
 ## Security
 
-- Government ID + phone registration (no email-only accounts)
+- Government ID registration (no email-only accounts)
 - Face verification required before any document access
 - Head-movement liveness detection (left, right, up, down)
 - Document photos and face photos binary-encoded + XOR-encrypted
@@ -203,7 +203,7 @@ Run [`supabase_schema.sql`](supabase_schema.sql) in your Supabase project's SQL 
 
 | Table | Purpose |
 |-------|---------|
-| `profiles` | User accounts — ID, phone, role, face_verified flag, ID photo URL |
+| `profiles` | User accounts — ID, role, face_verified flag, ID photo URL |
 | `organizations` | Verifying authorities (super_admin / sub_admin) |
 | `document_requests` | Document submissions — type, status, binary data, face match score, verification codes |
 | `face_verification_sessions` | Cross-device laptop → mobile capture sessions |
