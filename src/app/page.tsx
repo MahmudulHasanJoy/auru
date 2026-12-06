@@ -139,7 +139,6 @@ export default function HomePage() {
               ['Driving License', 'BRTA', '🪪'],
               ['Result / Marksheet', 'Education Board', '📊'],
               ['National ID', 'Election Commission', '🆔'],
-              ['Birth Certificate', 'Local Govt.', '📋'],
             ].map(([doc, org, icon]) => (
               <div key={doc} className="card-official">
                 <div className="flex items-center gap-3 mb-4">

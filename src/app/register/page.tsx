@@ -8,7 +8,6 @@ export default function RegisterPage() {
   const [email, setEmail] = useState('')
   const [nid, setNid] = useState('')
   const [fullName, setFullName] = useState('')
-  const [birthCert, setBirthCert] = useState('')
   const [role, setRole] = useState('student')
   const [organization, setOrganization] = useState('')
   const [loading, setLoading] = useState(false)
@@ -20,8 +19,8 @@ export default function RegisterPage() {
     setLoading(true)
     setError('')
 
-    if (!nid && !birthCert) {
-      setError('NID or Birth Certificate number is required')
+    if (!nid) {
+      setError('NID number is required')
       setLoading(false)
       return
     }
@@ -31,7 +30,7 @@ export default function RegisterPage() {
       return
     }
 
-    const password = nid || birthCert
+    const password = nid
 
     if (!supabase) throw new Error('Supabase not initialized')
     const { error: signUpError, data } = await supabase.auth.signUp({
@@ -43,7 +42,6 @@ export default function RegisterPage() {
           role,
           organization,
           nid_number: nid || null,
-          birth_certificate_number: birthCert || null,
         },
       },
     })
@@ -60,7 +58,6 @@ export default function RegisterPage() {
         id: user.id,
         email,
         nid_number: nid || null,
-        birth_certificate_number: birthCert || null,
         full_name: fullName,
         role: role as 'student' | 'super_admin' | 'sub_admin',
         organization: organization || null,
@@ -87,7 +84,7 @@ export default function RegisterPage() {
           </div>
           <h1 className="text-2xl font-bold text-bd-ink">Create Account</h1>
           <p className="text-bd-mute text-sm mt-2">
-            Register with your email address and NID or Birth Certificate number
+            Register with your email address and NID number
           </p>
         </div>
 
@@ -123,19 +120,6 @@ export default function RegisterPage() {
                 value={nid}
                 onChange={(e) => setNid(e.target.value)}
                 placeholder="e.g. 199012345678901"
-                className="input-official"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium mb-2 text-bd-mute">
-                Birth Certificate Number (optional)
-              </label>
-              <input
-                type="text"
-                autoComplete="off"
-                value={birthCert}
-                onChange={(e) => setBirthCert(e.target.value)}
-                placeholder="e.g. BC-2005-12345"
                 className="input-official"
               />
             </div>
