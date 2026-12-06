@@ -16,14 +16,12 @@ export default function DocumentUpload({ onSuccess }: DocumentUploadProps) {
   const documentTypes = [
     { value: 'transcript', label: 'Academic Transcript' },
     { value: 'driving_license', label: 'Driving License' },
-    { value: 'family_card', label: 'Family Card' },
     { value: 'result', label: 'Result / Marksheet' },
   ]
 
   const organizationMap: Record<string, string> = {
     transcript: 'REG',
     driving_license: 'BRTA',
-    family_card: 'DESC',
     result: 'UNI',
   }
 

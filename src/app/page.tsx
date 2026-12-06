@@ -137,7 +137,6 @@ export default function HomePage() {
             {[
               ['Academic Transcript', 'Registrar Office', '📄'],
               ['Driving License', 'BRTA', '🪪'],
-              ['Family Card', 'DESCO / DPDC', '🏠'],
               ['Result / Marksheet', 'Education Board', '📊'],
               ['National ID', 'Election Commission', '🆔'],
               ['Birth Certificate', 'Local Govt.', '📋'],
