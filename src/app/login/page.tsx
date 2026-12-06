@@ -64,6 +64,7 @@ export default function LoginPage() {
             <label className="block text-sm font-medium mb-1">NID or Phone Number</label>
             <input
               type="text"
+              autoComplete="tel"
               required
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}

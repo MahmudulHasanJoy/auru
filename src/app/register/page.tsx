@@ -120,6 +120,7 @@ export default function RegisterPage() {
             <label className="block text-sm font-medium mb-1">Phone Number</label>
             <input
               type="tel"
+              autoComplete="tel"
               required
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
