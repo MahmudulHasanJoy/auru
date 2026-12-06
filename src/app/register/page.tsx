@@ -32,7 +32,7 @@ export default function RegisterPage() {
     }
 
     // Sign up with Supabase Auth using phone+email-less approach
-    const email = `${phone.replace(/[^0-9]/g, '')}@auru.local`
+    const email = `${phone.replace(/[^0-9]/g, '')}@auru.test`
     const password = nid || birthCert
 
     const { error: signUpError, data } = await supabase.auth.signUp({
