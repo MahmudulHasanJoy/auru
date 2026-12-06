@@ -1,8 +1,8 @@
 # AURU — Secure Government Document Verification Platform (v2)
 
 **Course:** CSE472 Cloud Computing  
-**Stack:** Next.js 14 + Node.js + Supabase (PostgreSQL)  
-**Run:** `npm run dev` (single command — frontend + backend + database via Supabase)
+**Stack:** Next.js 14 + Supabase (PostgreSQL + Auth)  
+**Run:** `npm run dev` (single command — frontend + backend via Supabase)
 
 ---
 
@@ -13,15 +13,14 @@ AURU is a government document verification platform built around **NID-based ide
 **How it works:**
 
 1. **NID Registration** — User registers with their NID or Birth Certificate number + phone number.
-2. **Face Setup** — User captures their NID photo, then verifies their live face against it using head-movement prompts (left, right, up, down). This locks the account to the real person — no one else can access it even if they know the NID.
-3. **Document Request** — User selects a document type (Transcript, Driving License, Family Card, Result) and captures a photo of that document via mobile camera.
-4. **Cross-Device Capture** — Laptop initiates a session; mobile camera captures the document photo and face; data is sent to the government authority.
-5. **Admin Verification** — Sub-organization admin (BRTA, Registrar, DESCO, DPDC, etc.) reviews the document photo, face match score, and verification code, then approves or rejects.
+2. **Face Setup** — User captures their NID photo, then verifies their live face against it using head-movement prompts (left, right, up, down). This locks the account to the real person.
+3. **Document Request** — User selects a document type (Transcript, Driving License, Family Card, Result) and captures a photo via camera.
+4. **Cross-Device Capture** — Laptop initiates a session; mobile camera captures the document photo; data is sent to the government authority.
+5. **Admin Verification** — Sub-organization admin (BRTA, Registrar, DESCO, DPDC, etc.) reviews and approves or rejects.
 6. **Verification Code** — On approval, the user receives an encrypted binary verification code to prove authenticity.
 
 **Security layer:** document photos and face photos are encoded to binary, XOR-encrypted, and transmitted. Face verification gates all account access.
 
-**Document types:**
 | Document | Verifying Authority |
 |---|---|
 | Academic Transcript | Registrar Office |
@@ -34,16 +33,21 @@ AURU is a government document verification platform built around **NID-based ide
 ## Quick Start
 
 ```bash
-# 1. Copy environment template
+# 1. Clone the repo
+git clone https://github.com/MahmudulHasanJoy/auru.git
+cd auru
+
+# 2. Copy environment template
 cp .env.example .env.local
 
-# 2. Fill in your Supabase credentials in .env.local
+# 3. Fill in your Supabase credentials in .env.local
 #    Get them from https://supabase.com/dashboard → Project → Settings → API
 
-# 3. Run the Supabase schema in your project's SQL Editor
+# 4. Run the Supabase schema in your project's SQL Editor
 #    See supabase_schema.sql
 
-# 4. Start everything with one command
+# 5. Install dependencies (if needed) and start
+npm install
 npm run dev
 ```
 
@@ -89,6 +93,8 @@ supabase_schema.sql       # Database schema (run in Supabase SQL Editor)
 | `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Your Supabase anon (public) key |
 
+Copy `.env.example` to `.env.local` and fill in your own values. `.env.local` is gitignored — never commit it.
+
 ---
 
 ## Security
@@ -100,6 +106,11 @@ supabase_schema.sql       # Database schema (run in Supabase SQL Editor)
 - Verification codes issued as encrypted binary strings
 - Row Level Security (RLS) on all Supabase tables
 - Cross-device session tokens for laptop → mobile capture
+
+**Non-negotiable:**
+- Never commit `.env.local` or any file with real Supabase keys, DB passwords, or API secrets
+- Never commit old PHP files or `config.php`
+- Never share passwords in chat
 
 ---
 
