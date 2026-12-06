@@ -6,7 +6,6 @@ import Link from 'next/link'
 
 export default function RegisterPage() {
   const [nid, setNid] = useState('')
-  const [phone, setPhone] = useState('')
   const [fullName, setFullName] = useState('')
   const [birthCert, setBirthCert] = useState('')
   const [role, setRole] = useState('student')
@@ -25,15 +24,10 @@ export default function RegisterPage() {
       setLoading(false)
       return
     }
-    if (!phone) {
-      setError('Phone number is required')
-      setLoading(false)
-      return
-    }
 
     // Supabase Auth requires an email; we generate an opaque internal identifier
-    // derived from the phone number. Users never see or enter an email address.
-    const email = `user-${phone.replace(/[^0-9]/g, '')}@auru.internal`
+    // derived from the NID number. Users never see or enter an email address.
+    const email = `user-${nid.replace(/[^0-9]/g, '')}@auru.internal`
     const password = nid || birthCert
 
     if (!supabase) throw new Error('Supabase not initialized')
@@ -45,7 +39,6 @@ export default function RegisterPage() {
           full_name: fullName,
           role,
           organization,
-          phone,
           nid_number: nid || null,
           birth_certificate_number: birthCert || null,
         },
@@ -63,7 +56,6 @@ export default function RegisterPage() {
       const { error: profileError } = await supabase.from('profiles').insert({
         id: user.id,
         email,
-        phone,
         nid_number: nid || null,
         birth_certificate_number: birthCert || null,
         full_name: fullName,
@@ -127,20 +119,6 @@ export default function RegisterPage() {
                 value={birthCert}
                 onChange={(e) => setBirthCert(e.target.value)}
                 placeholder="e.g. BC-2005-12345"
-                className="input-official"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium mb-2 text-bd-mute">
-                Phone Number
-              </label>
-              <input
-                type="tel"
-                autoComplete="tel"
-                required
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="+8801XXXXXXXXX"
                 className="input-official"
               />
             </div>

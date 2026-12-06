@@ -49,7 +49,7 @@ function ChronoContent() {
       const { data: requests } = await supabase
         .from('document_requests')
         .select(
-          '*, profiles(full_name, nid_number, phone, role, organization)'
+          '*, profiles(full_name, nid_number, role, organization)'
         )
         .order('created_at', { ascending: false })
 

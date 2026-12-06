@@ -5,7 +5,6 @@
 create table if not exists public.profiles (
   id uuid references auth.users on delete cascade primary key,
   email text unique,
-  phone text unique,
   nid_number text unique,
   birth_certificate_number text unique,
   full_name text,

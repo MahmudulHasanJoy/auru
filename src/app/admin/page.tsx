@@ -23,7 +23,7 @@ export default function AdminPage() {
     }
     let query = supabase
       .from('document_requests')
-      .select('*, profiles(full_name, email, nid_number, phone, face_verified)')
+      .select('*, profiles(full_name, email, nid_number, face_verified)')
       .order('created_at', { ascending: false })
 
     if (statusFilter !== 'all') {

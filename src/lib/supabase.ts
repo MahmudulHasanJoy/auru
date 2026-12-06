@@ -26,7 +26,6 @@ export type Database = {
         Row: {
           id: string
           email: string | null
-          phone: string | null
           nid_number: string | null
           birth_certificate_number: string | null
           full_name: string | null
@@ -40,7 +39,6 @@ export type Database = {
         Insert: {
           id: string
           email?: string
-          phone?: string
           nid_number?: string
           birth_certificate_number?: string
           full_name?: string
@@ -54,7 +52,6 @@ export type Database = {
         Update: {
           id?: string
           email?: string
-          phone?: string
           nid_number?: string
           birth_certificate_number?: string
           full_name?: string
