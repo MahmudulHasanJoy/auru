@@ -1,12 +1,11 @@
 'use client'
-
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import Link from 'next/link'
 
 export default function LoginPage() {
-  const [email, setEmail] = useState('')
+  const [identifier, setIdentifier] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -17,24 +16,42 @@ export default function LoginPage() {
     setLoading(true)
     setError('')
 
-    const { error: err } = await supabase.auth.signInWithPassword({
+    const email = `${identifier.replace(/[^0-9]/g, '')}@auru.local`
+
+    const { error: signInError } = await supabase.auth.signInWithPassword({
       email,
       password,
     })
 
-    if (err) {
-      setError(err.message)
+    if (signInError) {
+      setError(signInError.message)
       setLoading(false)
       return
     }
 
-    router.push('/dashboard')
+    const { data: { user } } = await supabase.auth.getUser()
+    if (user) {
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('face_verified')
+        .eq('id', user.id)
+        .single()
+
+      if (!profile?.face_verified) {
+        router.push('/face-setup')
+      } else {
+        router.push('/dashboard')
+      }
+    }
   }
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4">
       <div className="bg-white p-8 rounded-lg shadow border border-slate-200 w-full max-w-md">
-        <h2 className="text-2xl font-bold mb-6 text-center">Sign in</h2>
+        <h2 className="text-2xl font-bold mb-6 text-center">Sign In</h2>
+        <p className="text-sm text-slate-600 text-center mb-6">
+          Sign in with your NID or phone number. Face verification is required before accessing documents.
+        </p>
 
         {error && (
           <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-800 text-sm rounded">
@@ -44,12 +61,13 @@ export default function LoginPage() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium mb-1">Email</label>
+            <label className="block text-sm font-medium mb-1">NID or Phone Number</label>
             <input
-              type="email"
+              type="text"
               required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              value={identifier}
+              onChange={(e) => setIdentifier(e.target.value)}
+              placeholder="e.g. 199012345678901 or +8801XXXXXXXXX"
               className="w-full px-3 py-2 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500"
             />
           </div>

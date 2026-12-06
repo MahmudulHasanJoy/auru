@@ -1,4 +1,4 @@
-# AURU — Secure Government Document Verification Platform
+# AURU — Secure Government Document Verification Platform (v2)
 
 **Course:** CSE472 Cloud Computing  
 **Stack:** Next.js 14 + Node.js + Supabase (PostgreSQL)  
@@ -8,14 +8,26 @@
 
 ## Project Concept
 
-AURU is a government document verification platform. A user (student or citizen) submits a document photo for verification. The request goes to the relevant government sub-organization (e.g., BRTA for driving licenses, Registrar Office for academic transcripts, University Admin for student ID cards). A super admin (ministerial administration) oversees all sub-organizations.
+AURU is a government document verification platform built around **NID-based identity** and **face verification** as the security gatekeeper.
 
-**Security layer:** the document photo is encoded to binary, XOR-encrypted, and transmitted to the authority. After verification, the authority returns the photo with an encrypted verification code — also binary-encoded — which the user decodes to verify authenticity.
+**How it works:**
+
+1. **NID Registration** — User registers with their NID or Birth Certificate number + phone number.
+2. **Face Setup** — User captures their NID photo, then verifies their live face against it using head-movement prompts (left, right, up, down). This locks the account to the real person — no one else can access it even if they know the NID.
+3. **Document Request** — User selects a document type (Transcript, Driving License, Family Card, Result) and captures a photo of that document via mobile camera.
+4. **Cross-Device Capture** — Laptop initiates a session; mobile camera captures the document photo and face; data is sent to the government authority.
+5. **Admin Verification** — Sub-organization admin (BRTA, Registrar, DESCO, DPDC, etc.) reviews the document photo, face match score, and verification code, then approves or rejects.
+6. **Verification Code** — On approval, the user receives an encrypted binary verification code to prove authenticity.
+
+**Security layer:** document photos and face photos are encoded to binary, XOR-encrypted, and transmitted. Face verification gates all account access.
 
 **Document types:**
-- Academic Transcript → Registrar Office
-- Student ID Card → University Admin
-- Driving License → BRTA
+| Document | Verifying Authority |
+|---|---|
+| Academic Transcript | Registrar Office |
+| Driving License | BRTA |
+| Family Card | DESCO / DPDC |
+| Result / Marksheet | Education Board / University |
 
 ---
 
@@ -45,18 +57,22 @@ The app will be available at `http://localhost:3000`.
 src/
   app/
     page.tsx              # Landing page
-    login/page.tsx        # Sign in
-    register/page.tsx     # Sign up (student / super_admin / sub_admin)
-    dashboard/page.tsx    # User dashboard: submit requests, view status
-    admin/page.tsx        # Super admin queue
+    login/page.tsx        # NID + phone sign in
+    register/page.tsx     # NID + phone registration
+    face-setup/page.tsx   # NID photo capture + face verification setup
+    face-verify/page.tsx  # Standalone face verification (cross-device)
+    documents/page.tsx    # 4 document type selection
+    capture/page.tsx      # Document photo capture
+    dashboard/page.tsx    # User dashboard: requests, status, codes
+    admin/page.tsx        # Super admin verification queue
     api/
       requests/route.ts   # GET/POST document requests
       requests/[id]/route.ts # GET/PATCH/DELETE single request
   components/
     Navbar.tsx
-    DocumentUpload.tsx    # Photo → binary → encrypted upload
-    AdminQueue.tsx        # Admin verify/reject with encrypted code
-    BinaryImage.tsx       # Binary → photo decode with verification badge
+    CameraCapture.tsx     # Mobile/web camera capture
+    FaceVerification.tsx  # Head-movement face matching (left/right/up/down)
+    CrossDeviceLink.tsx   # QR/link session for laptop → mobile capture
   lib/
     supabase.ts           # Supabase client
     binary.ts             # Binary encode/decode + XOR encrypt/decrypt
@@ -77,18 +93,33 @@ supabase_schema.sql       # Database schema (run in Supabase SQL Editor)
 
 ## Security
 
-- All document photos are binary-encoded and XOR-encrypted before transmission
-- Verification codes are encrypted binary strings issued by the verifying authority
+- NID + phone registration (no email-only accounts)
+- Face verification required before any document access
+- Head-movement liveness detection (left, right, up, down)
+- Document photos and face photos binary-encoded + XOR-encrypted
+- Verification codes issued as encrypted binary strings
 - Row Level Security (RLS) on all Supabase tables
-- No credential files are committed — see `.gitignore`
+- Cross-device session tokens for laptop → mobile capture
 
 ---
 
 ## Database Setup
 
-Run `supabase_schema.sql` in your Supabase project's SQL Editor. This creates:
-- `profiles` — user accounts with roles (student, super_admin, sub_admin)
+Run `supabase_schema.sql` in your Supabase project's SQL Editor. Creates:
+- `profiles` — NID, phone, face_verified flag, NID photo URL
 - `organizations` — BRTA, Registrar, University Admin, DESCO, DPDC, Ministerial
-- `document_requests` — verification requests with binary data, status, and verification codes
+- `document_requests` — 4 doc types, binary data, face match score, verification codes
+- `face_verification_sessions` — cross-device laptop/mobile sessions
 
-RLS policies ensure users only see their own requests; admins can see all.
+RLS ensures users see only their own data; admins see all.
+
+---
+
+## Third-Party Face Matching (Production)
+
+The current `FaceVerification.tsx` uses a simulated face match. For production, integrate with:
+- AWS Rekognition (CompareFaces)
+- Azure Face API (Verify Face)
+- Face++ or similar
+
+Replace `simulateFaceMatch()` in `src/components/FaceVerification.tsx` with your chosen API.
