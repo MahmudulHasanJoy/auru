@@ -41,8 +41,8 @@ export default function DashboardPage() {
     return () => { mounted = false }
   }, [])
 
-  if (loading) return <div className="p-8 text-center">Loading...</div>
-  if (!user) return <div className="p-8">Not authenticated. <a href="/login">Sign in</a></div>
+  if (loading) return <div className="p-8 text-center text-linear-text-secondary">Loading...</div>
+  if (!user) return <div className="p-8 text-linear-text-primary">Not authenticated. <a href="/login" className="text-linear-brand-violet hover:text-linear-brand-hover hover:underline">Sign in</a></div>
 
   const isAdmin = profile?.role === 'super_admin' || profile?.role === 'sub_admin'
   const faceVerified = profile?.face_verified
@@ -51,12 +51,12 @@ export default function DashboardPage() {
   if (!faceVerified && !isAdmin) {
     return (
       <div className="max-w-md mx-auto py-12 px-4">
-        <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-8 text-center">
-          <h2 className="text-xl font-bold text-yellow-900 mb-2">Face Verification Required</h2>
-          <p className="text-yellow-700 text-sm mb-6">
+        <div className="bg-linear-surface p-8 rounded-lg shadow-dialog border border-white/8 text-center">
+          <h2 className="text-xl font-590 mb-2 text-linear-text-primary tracking-tight">Face Verification Required</h2>
+          <p className="text-linear-text-tertiary text-sm mb-6">
             You must verify your face against your NID before accessing documents.
           </p>
-          <a href="/face-setup" className="bg-yellow-600 hover:bg-yellow-700 text-white px-6 py-2 rounded font-medium">
+          <a href="/face-setup" className="btn-primary">
             Set Up Face Verification
           </a>
         </div>
@@ -75,27 +75,27 @@ export default function DashboardPage() {
     <div className="max-w-6xl mx-auto px-4 py-8">
       <div className="flex justify-between items-end mb-8">
         <div>
-          <h1 className="text-2xl font-bold">Dashboard</h1>
-          <p className="text-slate-600">
+          <h1 className="text-2xl font-510 mb-2 tracking-tight">Dashboard</h1>
+          <p className="text-linear-text-secondary text-sm">
             Welcome, {profile?.full_name || user.email}
           </p>
-          <span className={`ml-4 px-2 py-0.5 rounded text-xs ${
-            faceVerified ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
+          <span className={`ml-4 px-2 py-0.5 rounded-sm text-xs font-510 ${
+            faceVerified ? 'bg-linear-brand-indigo/20 text-linear-brand-violet border border-linear-brand-indigo/40' : 'bg-red-500/20 text-red-400 border border-red-500/40'
           }`}>
             {faceVerified ? '✓ Face Verified' : '⚠ Face Not Verified'}
           </span>
         </div>
         {!isAdmin && (
-          <Link href="/documents" className="bg-blue-900 hover:bg-blue-800 text-white px-6 py-2 rounded font-medium">
+          <Link href="/documents" className="btn-primary">
             + Request Document Verification
           </Link>
         )}
       </div>
 
       {isAdmin ? (
-        <div className="bg-white rounded-lg shadow border border-slate-200 p-6">
-          <h2 className="text-xl font-bold mb-4">Admin Queue — All Requests</h2>
-          <p className="text-slate-600 text-sm mb-4">
+        <div className="card-linear p-6">
+          <h2 className="text-xl font-510 mb-2 tracking-tight">Admin Queue — All Requests</h2>
+          <p className="text-linear-text-tertiary text-sm mb-4">
             Review document verification requests from users across all sub-organizations.
           </p>
           <AdminQueuePlaceholder />
@@ -103,38 +103,38 @@ export default function DashboardPage() {
       ) : (
         <>
           <section className="mb-8">
-            <h2 className="text-xl font-bold mb-4">Your Verification Requests</h2>
+            <h2 className="text-xl font-510 mb-4 tracking-tight">Your Verification Requests</h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {(requests || []).map((req) => (
-                <div key={req.id} className="bg-white p-5 rounded-lg shadow border border-slate-200">
+                <div key={req.id} className="card-linear p-5">
                   <div className="flex justify-between items-start mb-3">
-                    <span className="text-sm font-semibold">{DOCUMENT_LABELS[req.document_type] || req.document_type}</span>
-                    <span className={`px-2 py-0.5 rounded text-xs ${
-                      req.status === 'verified' ? 'bg-green-100 text-green-800' :
-                      req.status === 'rejected' ? 'bg-red-100 text-red-800' :
-                      'bg-yellow-100 text-yellow-800'
+                    <span className="text-sm font-510">{DOCUMENT_LABELS[req.document_type] || req.document_type}</span>
+                    <span className={`px-2 py-0.5 rounded-sm text-xs font-510 ${
+                      req.status === 'verified' ? 'bg-linear-success-emerald text-white' :
+                      req.status === 'rejected' ? 'bg-red-500/20 text-red-400 border border-red-500/40' :
+                      'bg-white/10 text-linear-text-tertiary border border-white/10'
                     }`}>
                       {req.status}
                     </span>
                   </div>
-                  <p className="text-sm text-slate-600 mb-3">
+                  <p className="text-linear-text-tertiary text-sm mb-3">
                     Authority: {req.organization_category}
                   </p>
                   {req.face_verified && (
-                    <div className="mb-3 p-2 bg-blue-50 rounded border border-blue-200">
-                      <span className="text-xs font-mono text-blue-800 block">
+                    <div className="mb-3 p-2 bg-linear-brand-indigo/10 rounded-sm border border-linear-brand-indigo/20">
+                      <span className="text-[10px] font-mono text-linear-brand-violet block">
                         {req.verification_code}
                       </span>
-                      <span className="text-[10px] text-blue-600">Verification code</span>
+                      <span className="text-[10px] text-linear-brand-violet">Verification code</span>
                     </div>
                   )}
-                  <p className="text-[10px] text-slate-400 mt-3">
+                  <p className="text-[10px] text-linear-text-quaternary mt-3">
                     {new Date(req.created_at).toLocaleDateString()}
                   </p>
                 </div>
               ))}
               {(requests?.length || 0) === 0 && (
-                <div className="col-span-full text-center py-8 text-slate-500">
+                <div className="col-span-full text-center py-8 text-linear-text-tertiary">
                   No requests yet. Request your first document verification above.
                 </div>
               )}
@@ -148,9 +148,9 @@ export default function DashboardPage() {
 
 function AdminQueuePlaceholder() {
   return (
-    <div className="bg-slate-50 p-6 rounded-lg border border-slate-200">
-      <p className="text-slate-600">
-        Full admin queue with face verification comparison is available at <code className="font-mono text-sm">/admin</code>
+    <div className="bg-linear-surface p-6 rounded-lg shadow-dialog border border-white/8">
+      <p className="text-linear-text-tertiary">
+        Full admin queue with face verification comparison is available at <code className="font-mono text-sm text-linear-text-primary">/admin</code>
       </p>
     </div>
   )

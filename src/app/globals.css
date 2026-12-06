@@ -2,16 +2,111 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  @apply bg-slate-50 text-slate-900;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-linear-black text-linear-text-primary;
+    font-family: 'Inter Variable', Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    font-feature-settings: 'cv01', 'ss03';
+    font-weight: 510;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter Variable', Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    font-feature-settings: 'cv01', 'ss03';
+    color: #f7f8f8;
+  }
+
+  h1 {
+    @apply text-3xl md:text-4xl font-510 tracking-tighter;
+    letter-spacing: -1.056px;
+  }
+
+  h2 {
+    @apply text-2xl md:text-3xl font-510 tracking-tight;
+    letter-spacing: -0.704px;
+  }
+
+  h3 {
+    @apply text-xl font-590 tracking-tight;
+    letter-spacing: -0.24px;
+  }
+
+  input, textarea, select, button {
+    font-family: 'Inter Variable', Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    font-feature-settings: 'cv01', 'ss03';
+    font-weight: 510;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
 }
 
-.badge-pending {
-  @apply bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded text-xs font-medium;
+@layer components {
+  /* Linear ghost button */
+  .btn-ghost {
+    @apply bg-white/5 border border-white/10 text-linear-text-secondary rounded-sm px-4 py-2 text-sm font-510 hover:bg-white/10 hover:text-linear-text-primary transition-colors duration-150;
+  }
+
+  /* Linear primary brand button */
+  .btn-primary {
+    @apply bg-linear-brand-indigo text-white rounded-sm px-4 py-2 text-sm font-510 hover:bg-linear-brand-violet transition-colors duration-150;
+  }
+
+  /* Linear subtle button */
+  .btn-subtle {
+    @apply bg-white/5 border border-transparent text-linear-text-secondary rounded-sm px-3 py-1 text-sm font-510 hover:bg-white/10 hover:text-linear-text-primary transition-colors duration-150;
+  }
+
+  /* Linear input */
+  .input-linear {
+    @apply bg-white/5 border border-white/10 rounded-sm px-3 py-2 text-linear-text-secondary placeholder-linear-text-tertiary focus:border-linear-brand-violet focus:outline-none transition-colors duration-150;
+  }
+
+  /* Linear card */
+  .card-linear {
+    @apply bg-white/5 border border-white/10 rounded-md p-5 transition-colors duration-150 hover:bg-white/10;
+  }
+
+  /* Linear badge */
+  .badge-linear {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-510 border border-white/10;
+  }
+
+  .badge-pending {
+    @apply badge-linear bg-white/10 text-linear-text-tertiary border-white/10;
+  }
+
+  .badge-verified {
+    @apply badge-linear bg-linear-success-emerald text-white border-transparent;
+  }
+
+  .badge-rejected {
+    @apply badge-linear bg-red-500/20 text-red-400 border-red-500/40;
+  }
+
+  .badge-face-verified {
+    @apply badge-linear bg-linear-brand-indigo/20 text-linear-brand-violet border-linear-brand-indigo/40;
+  }
+
+  /* Linear table row */
+  .row-linear {
+    @apply bg-white/5 border-b border-white/10 hover:bg-white/10 transition-colors duration-150;
+  }
 }
-.badge-verified {
-  @apply bg-green-100 text-green-800 px-2 py-0.5 rounded text-xs font-medium;
-}
-.badge-rejected {
-  @apply bg-red-100 text-red-800 px-2 py-0.5 rounded text-xs font-medium;
+
+@layer utilities {
+  .text-shadow-subtle {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+
+  .border-gradient {
+    position: relative;
+    border-radius: inherit;
+  }
 }

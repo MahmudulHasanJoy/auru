@@ -196,12 +196,14 @@ function ChronoContent() {
   if (!supabaseReady) {
     return (
       <div className="max-w-md mx-auto py-12 px-4 text-center">
-        <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-8">
-          <h2 className="text-xl font-bold text-yellow-900 mb-2">Supabase Not Configured</h2>
-          <p className="text-yellow-700 text-sm mb-6">
+        <div className="bg-linear-surface p-8 rounded-lg shadow-dialog border border-white/8">
+          <h2 className="text-xl font-590 mb-2 text-linear-text-primary tracking-tight">
+            Supabase Not Configured
+          </h2>
+          <p className="text-linear-text-tertiary text-sm mb-6">
             Copy .env.example to .env.local and add your Supabase credentials.
           </p>
-          <a href="/" className="text-blue-700 hover:underline">
+          <a href="/" className="text-linear-brand-violet hover:text-linear-brand-hover hover:underline">
             Back to home
           </a>
         </div>
@@ -232,8 +234,8 @@ function ChronoContent() {
     <div className="max-w-5xl mx-auto px-4 py-8">
       <div className="flex justify-between items-end mb-6">
         <div>
-          <h1 className="text-2xl font-bold">Verification Chronology</h1>
-          <p className="text-slate-600">
+          <h1 className="text-2xl font-510 mb-2 tracking-tight">Verification Chronology</h1>
+          <p className="text-linear-text-secondary text-sm">
             Complete chronological audit trail of all document requests,
             face verifications, and admin actions.
           </p>
@@ -242,7 +244,7 @@ function ChronoContent() {
           <select
             value={filterOrg}
             onChange={(e) => setFilterOrg(e.target.value)}
-            className="px-3 py-2 border border-slate-300 rounded text-sm bg-white"
+            className="input-linear"
           >
             <option value="all">All Organizations</option>
             <option value="registrar">Registrar Office</option>
@@ -254,7 +256,7 @@ function ChronoContent() {
           <select
             value={filterType}
             onChange={(e) => setFilterType(e.target.value)}
-            className="px-3 py-2 border border-slate-300 rounded text-sm bg-white"
+            className="input-linear"
           >
             <option value="all">All Document Types</option>
             <option value="transcript">Academic Transcript</option>
@@ -265,7 +267,7 @@ function ChronoContent() {
           <select
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
-            className="px-3 py-2 border border-slate-300 rounded text-sm bg-white"
+            className="input-linear"
           >
             <option value="all">All Statuses</option>
             <option value="pending">Pending</option>
@@ -277,13 +279,13 @@ function ChronoContent() {
         </div>
       </div>
 
-      <div className="bg-white rounded-lg shadow border border-slate-200 overflow-hidden">
-        <div className="relative border-l-2 border-slate-200 pl-8">
+      <div className="bg-linear-surface rounded-lg shadow-dialog border border-white/8 overflow-hidden">
+        <div className="relative border-l-2 border-white/8 pl-8">
           {/* Timeline line */}
-          <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-slate-200" />
+          <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-white/8" />
 
           {events.length === 0 ? (
-            <div className="p-8 text-center text-slate-500">
+            <div className="p-8 text-center text-linear-text-tertiary">
               No verification events match the selected filters.
             </div>
           ) : (
@@ -305,7 +307,7 @@ function ChronoContent() {
               return (
                 <div
                   key={event.id}
-                  className="relative py-6 pl-4 border-b border-slate-100 last:border-b-0"
+                  className="relative py-6 pl-4 border-b border-white/5 last:border-b-0"
                 >
                   {/* Timeline dot */}
                   <div className="absolute left-[-8px] top-6 w-4 h-4 rounded-full border-2 border-white bg-white shadow-sm">
@@ -319,62 +321,60 @@ function ChronoContent() {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
                         <span className={event.color}>{event.icon}</span>
-                        <h3 className="font-semibold text-slate-900 text-sm md:text-base">
+                        <h3 className="font-590 text-linear-text-primary text-sm md:text-base">
                           {event.title}
                         </h3>
-                        <span className="text-xs font-medium text-slate-400 bg-slate-100 px-2 py-0.5 rounded">
+                        <span className="text-[10px] font-510 text-linear-text-tertiary bg-white/5 px-2 py-0.5 rounded-sm">
                           {event.type.replace('_', ' ')}
                         </span>
                       </div>
-                      <p className="text-sm text-slate-600 mb-2">
+                      <p className="text-linear-text-tertiary text-sm mb-2">
                         {event.subtitle}
                       </p>
 
                       <div className="flex flex-wrap gap-3 text-xs">
                         {event.userName && (
-                          <span className="font-medium text-slate-700">
+                          <span className="font-510 text-linear-text-primary">
                             {event.userName}
                           </span>
                         )}
                         {event.userNid && (
-                          <span className="font-mono text-slate-500">
+                          <span className="font-mono text-linear-text-tertiary">
                             NID: {event.userNid}
                           </span>
                         )}
                         {event.documentType && (
-                          <span className="text-blue-600 font-medium">
-                            {DOCUMENT_LABELS[event.documentType || ''] ||
-                              event.documentType}
+                          <span className="text-linear-brand-violet font-510">
+                            {DOCUMENT_LABELS[event.documentType || ''] || event.documentType}
                           </span>
                         )}
                         {event.organization && (
-                          <span className="text-slate-500">
+                          <span className="text-linear-text-tertiary">
                             {event.organization}
                           </span>
                         )}
                         {event.status && (
                           <span
-                            className={`font-medium ${
+                            className={`font-510 ${
                               event.status === 'verified'
-                                ? 'text-green-700'
+                                ? 'text-linear-brand-violet'
                                 : event.status === 'rejected'
-                                ? 'text-red-700'
+                                ? 'text-red-400'
                                 : event.status === 'pending'
-                                ? 'text-yellow-700'
-                                : 'text-slate-700'
+                                ? 'text-linear-text-tertiary'
+                                : 'text-linear-text-secondary'
                             }`}
                           >
-                            {STATUS_LABELS[event.status || ''] ||
-                              event.status}
+                            {STATUS_LABELS[event.status || ''] || event.status}
                           </span>
                         )}
                         {event.matchScore && (
-                          <span className="text-purple-600 font-medium">
+                          <span className="text-linear-brand-violet font-510">
                             Match: {(event.matchScore * 100).toFixed(0)}%
                           </span>
                         )}
                         {event.verificationCode && (
-                          <span className="font-mono text-green-700 bg-green-50 px-1.5 py-0.5 rounded">
+                          <span className="font-mono text-linear-text-primary bg-white/5 px-1.5 py-0.5 rounded-sm">
                             Code: {event.verificationCode}
                           </span>
                         )}
@@ -382,14 +382,14 @@ function ChronoContent() {
                     </div>
 
                     <div className="text-right flex-shrink-0 mt-2 md:mt-0">
-                      <div className="text-xs font-mono text-slate-500">
+                      <div className="text-[10px] font-mono text-linear-text-tertiary">
                         {dateStr}
                       </div>
                     </div>
                   </div>
 
                   {event.adminNotes && (
-                    <div className="mt-3 pl-8 text-sm text-slate-600 italic border-l-2 border-slate-300 ml-4">
+                    <div className="mt-3 pl-8 text-linear-text-tertiary text-sm italic border-l-2 border-white/8 ml-4">
                       Admin note: {event.adminNotes}
                     </div>
                   )}
@@ -399,17 +399,17 @@ function ChronoContent() {
           )}
         </div>
 
-        <div className="border-t border-slate-200 bg-slate-50 p-4">
-          <div className="flex items-center gap-2 text-xs text-slate-500">
-            <span className="text-blue-600">📄</span>
+        <div className="border-t border-white/8 bg-linear-panel p-4">
+          <div className="flex items-center gap-2 text-[10px] text-linear-text-tertiary">
+            <span className="text-linear-brand-violet">📄</span>
             <span>Document Request</span>
-            <span className="text-green-600">✅</span>
+            <span className="text-linear-brand-violet">✅</span>
             <span>Verified</span>
-            <span className="text-red-600">❌</span>
+            <span className="text-red-400">❌</span>
             <span>Rejected</span>
-            <span className="text-purple-600">👤</span>
+            <span className="text-linear-brand-violet">👤</span>
             <span>Face Verified</span>
-            <span className="text-indigo-600">📱</span>
+            <span className="text-linear-brand-indigo">📱</span>
             <span>Face Session</span>
           </div>
         </div>
@@ -421,7 +421,7 @@ function ChronoContent() {
             onClick={() => {
               window.print()
             }}
-            className="bg-slate-900 hover:bg-slate-800 text-white px-6 py-2 rounded font-medium text-sm transition"
+            className="btn-primary px-6 py-2 rounded-sm text-sm font-510"
           >
             🖨️ Print Audit Trail
           </button>
