@@ -45,7 +45,7 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-6">
             <Link href="/" className="text-slate-600 hover:text-blue-900 font-medium">
               Home
-            </Link>
+            </Link>{' '}
             <Link href="/dashboard" className="text-slate-600 hover:text-blue-900 font-medium">
               Dashboard
             </Link>
@@ -63,7 +63,7 @@ export default function Navbar() {
               <>
                 <Link href="/login" className="text-slate-600 hover:text-blue-900 text-sm font-medium">
                   Sign in
-                </Link>
+                </Link>{' '}
                 <Link href="/register" className="text-blue-700 hover:text-blue-900 text-sm font-medium">
                   Register
                 </Link>
