@@ -5,6 +5,7 @@ import { supabase } from '@/lib/supabase'
 import Link from 'next/link'
 
 export default function RegisterPage() {
+  const [email, setEmail] = useState('')
   const [nid, setNid] = useState('')
   const [fullName, setFullName] = useState('')
   const [birthCert, setBirthCert] = useState('')
@@ -24,10 +25,12 @@ export default function RegisterPage() {
       setLoading(false)
       return
     }
+    if (!email) {
+      setError('Email address is required')
+      setLoading(false)
+      return
+    }
 
-    // Supabase Auth requires an email; we generate an opaque internal identifier
-    // derived from the NID number. Users never see or enter an email address.
-    const email = `user-${nid.replace(/[^0-9]/g, '')}@auru.internal`
     const password = nid || birthCert
 
     if (!supabase) throw new Error('Supabase not initialized')
@@ -84,7 +87,7 @@ export default function RegisterPage() {
           </div>
           <h1 className="text-2xl font-bold text-bd-ink">Create Account</h1>
           <p className="text-bd-mute text-sm mt-2">
-            Register with your NID or Birth Certificate number
+            Register with your email address and NID or Birth Certificate number
           </p>
         </div>
 
@@ -96,6 +99,20 @@ export default function RegisterPage() {
           )}
 
           <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <label className="block text-sm font-medium mb-2 text-bd-mute">
+                Email Address
+              </label>
+              <input
+                type="email"
+                autoComplete="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="e.g. name@example.com"
+                className="input-official"
+              />
+            </div>
             <div>
               <label className="block text-sm font-medium mb-2 text-bd-mute">
                 NID Number

@@ -15,7 +15,7 @@ Any organization — education boards, transport authorities, utility companies,
 
 **Core flow:**
 
-1. **Register** with government ID number.
+1. **Register** with email address and government ID number.
 2. **Set up face verification** — capture ID photo, then verify live face with head-movement prompts (left, right, up, down). This locks the account to the real person.
 3. **Request document verification** — select a document type and capture a photo via camera.
 4. **Cross-device capture** — laptop initiates a session; mobile camera captures the document photo.
@@ -93,7 +93,7 @@ Open **http://localhost:3000**
 
 ### 6. Verify it works
 
-- Register with a government ID number
+- Register with email address and government ID number
 - Complete face setup (capture ID photo + head-movement verification)
 - Request a document verification
 - Log in as an admin to review and approve/reject

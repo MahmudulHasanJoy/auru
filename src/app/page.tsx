@@ -107,7 +107,7 @@ export default function HomePage() {
           </div>
           <div className="grid md:grid-cols-4 gap-8">
             {[
-              { num: '01', title: 'Register', desc: 'Sign up with NID number' },
+              { num: '01', title: 'Register', desc: 'Sign up with email and NID number' },
               { num: '02', title: 'Verify Face', desc: 'Face verification with head-movement liveness' },
               { num: '03', title: 'Submit Document', desc: 'Upload document photo for attestation' },
               { num: '04', title: 'Get Badge', desc: 'Receive encrypted verification badge' },

@@ -5,7 +5,7 @@ import { supabase } from '@/lib/supabase'
 import Link from 'next/link'
 
 export default function LoginPage() {
-  const [identifier, setIdentifier] = useState('')
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -16,9 +16,11 @@ export default function LoginPage() {
     setLoading(true)
     setError('')
 
-    // Supabase Auth requires an email; we generate an opaque internal identifier
-    // derived from the NID number. Users never see or enter an email address.
-    const email = `user-${identifier.replace(/[^0-9]/g, '')}@auru.internal`
+    if (!email) {
+      setError('Email address is required')
+      setLoading(false)
+      return
+    }
 
     if (!supabase) throw new Error('Supabase not initialized')
     const { error: signInError } = await supabase.auth.signInWithPassword({
@@ -57,7 +59,7 @@ export default function LoginPage() {
           </div>
           <h1 className="text-2xl font-bold text-bd-ink">Sign In</h1>
           <p className="text-bd-mute text-sm text-center mb-8">
-            Sign in with your NID number. Face verification is required before accessing documents.
+            Sign in with your email address. Face verification is required before accessing documents.
           </p>
         </div>
 
@@ -71,15 +73,15 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label className="block text-sm font-medium mb-2 text-bd-mute">
-                NID Number
+                Email Address
               </label>
               <input
-                type="text"
-                autoComplete="tel"
+                type="email"
+                autoComplete="email"
                 required
-                value={identifier}
-                onChange={(e) => setIdentifier(e.target.value)}
-                placeholder="e.g. 199012345678901 or +8801XXXXXXXXX"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="e.g. name@example.com"
                 className="input-official"
               />
             </div>
