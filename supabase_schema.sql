@@ -62,14 +62,15 @@ create table if not exists public.face_verification_sessions (
   expires_at timestamp with time zone not null
 );
 
--- 5. Seed organizations
+-- 5. Seed organizations (CUSTOMIZE for your country/sector)
+-- These are example government authorities. Replace with your local authorities.
 insert into public.organizations (name, code, type, description) values
   ('Ministerial Administration', 'MIN', 'super', 'Top-level government authority'),
-  ('BRTA', 'BRTA', 'sub', 'Bangladesh Road Transport Authority - driving licenses'),
+  ('Transport Authority', 'TRA', 'sub', 'National transport / driving license authority'),
   ('Registrar Office', 'REG', 'sub', 'University registrar - academic transcripts'),
   ('University Admin', 'UNI', 'sub', 'University administration - student records'),
-  ('DESCO', 'DESC', 'sub', 'Dhaka Electric Supply Company - family cards / utility'),
-  ('DPDC', 'DPDC', 'sub', 'Dhaka Power Distribution Company - family cards / utility')
+  ('Utility Company A', 'UTL-A', 'sub', 'Regional utility provider - family cards / utility'),
+  ('Utility Company B', 'UTL-B', 'sub', 'Regional utility provider - family cards / utility')
 on conflict (code) do nothing;
 
 -- 6. RLS policies

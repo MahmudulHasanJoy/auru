@@ -3,11 +3,37 @@
   "version": "2.0.0",
   "private": true,
   "description": "AURU — Secure Government Document Verification Platform (Next.js + Supabase)",
+  "author": "Mahmudul Hasan Joy <mhjjoy2014@gmail.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/MahmudulHasanJoy/auru#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MahmudulHasanJoy/auru.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MahmudulHasanJoy/auru/issues"
+  },
+  "keywords": [
+    "nextjs",
+    "supabase",
+    "document-verification",
+    "face-verification",
+    "nid",
+    "government",
+    "security"
+  ],
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "echo \"No tests configured yet\" && exit 0",
+    "type-check": "tsc --noEmit",
+    "postinstall": "npm run type-check"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

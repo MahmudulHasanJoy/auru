@@ -6,7 +6,11 @@
  *   On return: verified photo + encrypted verification code → binary → photo
  */
 
-const XOR_KEY = 'AURU-SECURE-2026'
+/**
+ * XOR encryption key for binary photo/face data.
+ * Defaults to 'AURU-SECURE-2026' for development — override via AURU_XOR_KEY env var in production.
+ */
+const XOR_KEY = process.env.AURU_XOR_KEY || 'AURU-SECURE-2026'
 
 /**
  * Convert a File to a binary string (0s and 1s).
