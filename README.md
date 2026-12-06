@@ -276,29 +276,158 @@ All API routes are protected by Supabase Auth middleware.
 
 ## Deployment
 
-### Option 1: Vercel (recommended)
+AURU can be deployed on AWS EC2 with auto-scaling, or via Docker on any host. Supabase handles your database and authentication externally — you only need to host the Next.js application.
 
-1. Push to GitHub
-2. Connect your repo at [vercel.com](https://vercel.com)
-3. Add environment variables in Vercel project settings
-4. Deploy on every push to `main`
+---
 
-### Option 2: Docker
+### Option 1: AWS EC2 + PM2 (Recommended for Auto Scaling)
+
+#### Prerequisites
+- An AWS account
+- An EC2 instance (Ubuntu 22.04 LTS, t3.micro or larger)
+- Security group allowing: SSH (22), HTTP (80), HTTPS (443)
+- A domain name (optional, for SSL)
+
+#### Step 1: Launch EC2 Instance
+1. Go to **EC2 → Launch Instances**
+2. Select **Ubuntu 22.04 LTS**
+3. Choose instance type: `t3.micro` (free tier) or `t3.small`
+4. Configure security group: allow SSH (22), HTTP (80), HTTPS (443) from `0.0.0.0/0`
+5. Create or select a key pair (`.pem` file) and launch
+
+#### Step 2: Connect to EC2
+```bash
+chmod 400 your-key.pem
+ssh -i your-key.pem ubuntu@<EC2-PUBLIC-IP>
+```
+
+#### Step 3: Install Node.js & Dependencies
+```bash
+sudo apt update && sudo apt upgrade -y
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+sudo apt install -y nodejs git nginx
+node -v   # confirm v20.x
+```
+
+#### Step 4: Clone & Configure AURU
+```bash
+git clone https://github.com/MahmudulHasanJoy/auru.git
+cd auru
+npm install
+
+# Create production environment file
+cat > .env.local << 'EOF'
+NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+AURU_XOR_KEY=<generate-a-strong-random-key>
+EOF
+```
+
+Generate your XOR key:
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+#### Step 5: Build & Run with PM2
+```bash
+npm install -g pm2
+npm run build
+pm2 start npm --name "auru" -- start
+pm2 save
+pm2 startup
+```
+
+#### Step 6: Configure Nginx Reverse Proxy
+```bash
+sudo nano /etc/nginx/sites-available/auru
+```
+
+Paste this configuration:
+
+```nginx
+server {
+    listen 80;
+    server_name _;
+
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```
 
 ```bash
+sudo ln -s /etc/nginx/sites-available/auru /etc/nginx/sites-enabled/
+sudo nginx -t
+sudo systemctl restart nginx
+```
+
+Your app is now live at `http://<EC2-PUBLIC-IP>`.
+
+#### Step 7: Add SSL (Optional but Recommended)
+```bash
+sudo apt install -y certbot python3-certbot-nginx
+sudo certbot --nginx -d your-domain.com
+```
+
+#### Step 8: Auto Scaling Group (Optional)
+For production, create an **Amazon Machine Image (AMI)** from your configured EC2 instance, then use it in an **Auto Scaling Group** behind an **Application Load Balancer (ALB)**:
+- **Launch Template:** Use your configured EC2 AMI
+- **Target Group:** Port 80, health check path `/`
+- **ALB:** Internet-facing, listener on port 80 → target group
+- **ASG:** Min 2, Desired 2, Max 6; scale on CPU ≥ 70%
+
+---
+
+### Option 2: Docker (EC2 or Any Host)
+
+Your repo includes a `Dockerfile` for containerized deployment.
+
+```bash
+# Build the image
 docker build -t auru .
-docker run -p 3000:3000 \
-  -e NEXT_PUBLIC_SUPABASE_URL=... \
-  -e NEXT_PUBLIC_SUPABASE_ANON_KEY=... \
+
+# Run with environment variables
+docker run -d -p 3000:3000 \
+  --name auru \
+  -e NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co \
+  -e NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key \
+  -e AURU_XOR_KEY=<your-xor-key> \
   auru
 ```
 
-### Option 3: Any Node.js host
+To deploy on EC2 with Docker:
+1. Install Docker on your EC2 instance: `sudo apt install -y docker.io`
+2. Build and run the container as shown above
+3. Set up Nginx as a reverse proxy to `localhost:3000`
+
+---
+
+### Option 3: Any Node.js Host
 
 ```bash
 npm run build
 npm start
 ```
+
+---
+
+## Environment Variables for EC2
+
+| Variable | Source | Required? |
+|----------|--------|-----------|
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase Dashboard → Project → Settings → API | Yes |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Same as above | Yes |
+| `AURU_XOR_KEY` | Generate: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` | Yes |
+
+**Never commit `.env.local`** — it's gitignored. Pass these values via `.env.local` on the EC2 instance or via Docker `-e` flags.
 
 ---
 
